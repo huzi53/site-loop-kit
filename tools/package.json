@@ -1,5 +1,5 @@
 {
-  "name": "claude-code-toolkit-tools",
+  "name": "site-loop-kit-tools",
   "private": true,
   "type": "module",
   "description": "ui-check: fast pass/fail phone + desktop UI check used by the site-loop skill",

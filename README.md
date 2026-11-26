@@ -1,4 +1,4 @@
-# Claude Code Toolkit
+# Site Loop Kit
 
 **The skills, tools and mods I use every day with Claude Code**: a score-and-fix loop that polishes a website before you share it, a safe deploy, a memory workflow built on an Obsidian vault, and small tools that check the work.
 
@@ -50,19 +50,19 @@ Small Claude Code mods (hook modules). They need a Claude Code version with mod 
 **1. Skills and mods** (inside Claude Code):
 
 ```
-/plugin marketplace add huzi53/claude-code-toolkit
-/plugin install toolkit@claude-code-toolkit
-/plugin install huzi-safety@claude-code-toolkit
+/plugin marketplace add huzi53/site-loop-kit
+/plugin install toolkit@site-loop-kit
+/plugin install huzi-safety@site-loop-kit
 ```
 
 Install `huzi-status` and `huzi-tips` the same way if you want them. Or copy any `skills/<name>/` folder into `~/.claude/skills/` by hand.
 
-**2. Tools** (needs [Node.js](https://nodejs.org) 20+, Python 3 and Google Chrome). The skills look for the tools in `~/claude-code-toolkit`, so clone it there from your home folder:
+**2. Tools** (needs [Node.js](https://nodejs.org) 20+, Python 3 and Google Chrome). The skills look for the tools in `~/site-loop-kit`, so clone it there from your home folder:
 
 ```
 cd ~
-git clone https://github.com/huzi53/claude-code-toolkit
-cd claude-code-toolkit/tools
+git clone https://github.com/huzi53/site-loop-kit
+cd site-loop-kit/tools
 npm install
 node ui-check.mjs --self-test
 ```

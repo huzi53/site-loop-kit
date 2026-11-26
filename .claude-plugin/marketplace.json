@@ -1,7 +1,7 @@
 {
-  "name": "claude-code-toolkit",
+  "name": "site-loop-kit",
   "owner": { "name": "Huzi", "url": "https://github.com/huzi53" },
-  "description": "Huzi's Claude Code toolkit: site-loop, deploy, vault workflow skills and safety/status mods",
+  "description": "Site Loop Kit: site-loop, deploy, vault workflow skills and safety/status mods",
   "plugins": [
     { "name": "toolkit", "source": "./", "description": "10 skills: site-loop, deploy, brief, where, save-note, whiteboard, research-pipeline, prove-test, missed-links, vault-check" },
     { "name": "huzi-safety", "source": "./mods/huzi-safety", "description": "Asks before risky deletes, force-pushes, .env commits, root deploys and config overwrites" },
