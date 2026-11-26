@@ -10,15 +10,14 @@ The target is the folder typed after `site-loop`. If the word **`ship`** follows
 Stop when **every critic scores 8.0+, tests pass, `ui-check` passes and the browser check is clean**, or after **6 rounds**.
 
 ## ui-check
-`node tools/ui-check.mjs <url>` (from this toolkit's folder, about 20 s; run `npm install` in `tools/` once) checks 375px and 1440px in headless Chrome: script errors, sideways scroll, tap targets under 44px, buttons or inputs covered by something, a blank page, and a big drop in text or buttons against the saved baseline. Exit 1 = fail, and it prints why. Use the `http://localhost` URL, not `file://` (that gives false script errors). Self-test: `node tools/ui-check.mjs --self-test`. If you can't find the tool, search for `**/tools/ui-check.mjs`.
+`node <toolkit>/tools/ui-check.mjs <url>` (about 20 s). `<toolkit>` is the user's clone of this repo: the path in their rules file (`CLAUDE.md`/`AGENTS.md`), else `~/claude-code-toolkit`. If it isn't there, ask for the path; if `playwright-core` is missing, run `npm install` in its `tools/` once. It checks 375px and 1440px in headless Chrome: script errors, sideways scroll, tap targets under 44px, buttons or inputs covered by something, a blank page, and a big drop in text or buttons against the saved baseline. Exit 1 = fail, and it prints why. Use the `http://localhost` URL, not `file://` (that gives false script errors). Self-test: `node <toolkit>/tools/ui-check.mjs --self-test`.
 
 ## Before round 1
-- Start the site, then run `node tools/ui-check.mjs <url> --baseline` once to save the starting state. Its failures go on round 1's fix list.
+- Start the site locally, note its local URL, then run `node <toolkit>/tools/ui-check.mjs <url> --baseline` once to save the starting state. Its failures go on round 1's fix list.
 - Read the project's hub note for style decisions already made. Don't undo them.
 - In a git repo, commit the starting state so every round has an undo point.
 - Never overwrite config files (`.env`, deploy configs, `settings.json`); merge into them.
 - Read `CHECKS.md` in the site folder. If there isn't one, write 5-10 pass/fail checks first.
-- Start the site locally and note its local URL.
 
 ## Each round
 1. **Tests.** Write or extend small tests for any money or calculation logic (totals, splits, rounding). Run them.

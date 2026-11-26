@@ -5,7 +5,7 @@ description: List Obsidian vault notes that name another note in plain text with
 
 # Missed links
 
-1. Find `tools/unlinked-mentions.py` in this toolkit (search for `**/tools/unlinked-mentions.py` if needed) and the vault path (from your rules file; if unknown, ask).
+1. Find `<toolkit>/tools/unlinked-mentions.py` (`<toolkit>` = the clone path in your rules file, else `~/claude-code-toolkit`; ask if missing) and the vault path (from your rules file; if unknown, ask).
 2. Run `python -I <script> <vault> --never-linked --out <temp folder>/missed-links.txt`. It never edits the vault and skips `Archive/`. The output file holds vault text, so delete it when done.
 3. Reply:
    - **Count:** how many missed links, across how many notes.

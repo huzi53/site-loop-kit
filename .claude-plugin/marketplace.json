@@ -5,7 +5,7 @@
   "plugins": [
     { "name": "toolkit", "source": "./", "description": "10 skills: site-loop, deploy, brief, where, save-note, whiteboard, research-pipeline, prove-test, missed-links, vault-check" },
     { "name": "huzi-safety", "source": "./mods/huzi-safety", "description": "Asks before risky deletes, force-pushes, .env commits, root deploys and config overwrites" },
-    { "name": "huzi-status", "source": "./mods/huzi-status", "description": "Context and plan-usage chip under the message box" },
-    { "name": "huzi-tips", "source": "./mods/huzi-tips", "description": "Shows the toolkit shortcut commands above the message box" }
+    { "name": "huzi-status", "source": "./mods/huzi-status", "description": "Footer chip: how full the context is and how much of the plan's 5-hour and weekly limits is used" },
+    { "name": "huzi-tips", "source": "./mods/huzi-tips", "description": "Shows the toolkit shortcut commands above the message box (pairs with the toolkit plugin)" }
   ]
 }

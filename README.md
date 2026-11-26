@@ -4,7 +4,7 @@
 
 Made by **Huzi**. I have ADHD, so everything here is built to do the remembering and checking for me, and to answer first with one small next step.
 
-> Companion repo: [obsidian-ai-workflow](https://github.com/huzi53/obsidian-ai-workflow) has the rules file (`AGENTS.md`) and the vault template that the vault skills below expect.
+> Companion repo: [obsidian-ai-workflow](https://github.com/huzi53/obsidian-ai-workflow) has the rules file (`AGENTS.md`) and the vault template that the vault skills below expect. It also has older copies of 7 of these skills (brief, where, save-note, whiteboard, research-pipeline, site-loop, prove-test; its `ship` is `deploy` here). **The versions here replace those, so install only one copy of each.**
 
 ---
 
@@ -35,7 +35,7 @@ Made by **Huzi**. I have ADHD, so everything here is built to do the remembering
 
 ### Mods (`mods/`)
 
-Small Claude Code mods (hook modules), each with tests.
+Small Claude Code mods (hook modules). They need a Claude Code version with mod support (`claude plugin test` exists). Run each mod's tests with `claude plugin test mods/<name>`. `huzi-tips` lists the toolkit's commands, so install it together with `toolkit`.
 
 | Mod | What it does |
 |---|---|
@@ -57,16 +57,17 @@ Small Claude Code mods (hook modules), each with tests.
 
 Install `huzi-status` and `huzi-tips` the same way if you want them. Or copy any `skills/<name>/` folder into `~/.claude/skills/` by hand.
 
-**2. Tools** (needs [Node.js](https://nodejs.org) 18+, Python 3 and Google Chrome):
+**2. Tools** (needs [Node.js](https://nodejs.org) 20+, Python 3 and Google Chrome). The skills look for the tools in `~/claude-code-toolkit`, so clone it there from your home folder:
 
 ```
+cd ~
 git clone https://github.com/huzi53/claude-code-toolkit
 cd claude-code-toolkit/tools
 npm install
 node ui-check.mjs --self-test
 ```
 
-It should print `SELF-TEST PASS`. Using a different Chromium browser? Set `CHROME_PATH` to its .exe/app path.
+It should print `SELF-TEST PASS`. Cloned somewhere else? Add one line to your `CLAUDE.md` or `AGENTS.md`: `Toolkit clone: <your path>`. Using a different Chromium browser? Set `CHROME_PATH` to its .exe/app path.
 
 **3. Recommended: unslop.** `site-loop`'s AI-slop critic works best with [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky. Install it from his repo (see its README). It isn't copied here.
 

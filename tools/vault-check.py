@@ -1,4 +1,4 @@
-"""Read-only vault lint. Usage: python -I check.py <vault> <memory_dir> [--self-test]"""
+"""Read-only vault lint. Usage: python -I vault-check.py <vault> [memory_dir] [--self-test]"""
 import os, re, sys, json, datetime
 from collections import defaultdict, Counter
 
@@ -172,7 +172,7 @@ def run(vault, memdir):
             if '/' not in r and not r.endswith(('.md', '.canvas', '.base')):
                 out['loose_root_file'].append(r)
 
-    if memdir and os.path.isdir(memdir):
+    if memdir and os.path.isfile(os.path.join(memdir, 'MEMORY.md')):
         mi = open(os.path.join(memdir, 'MEMORY.md'), encoding='utf-8', errors='replace').read()
         if re.search('â€|Ã', mi):
             out['memory_mojibake'].append(f'MEMORY.md: {len(re.findall("â€", mi))} garbled dashes')

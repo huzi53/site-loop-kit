@@ -1,6 +1,6 @@
 // Fast pass/fail UI check for a site, used by the site-loop skill each round.
 // At 375px and 1440px: script errors, sideways scroll, tap targets under 44px (phone), buttons/inputs hidden under
-// something else (the consent-checkbox bug), a blank page, and a big drop against the saved baseline (the blank-dashboard bug).
+// something else (e.g. an overlay over a consent checkbox), a blank page, and a big drop against the saved baseline.
 // usage: node tools/ui-check.mjs <url> [--baseline]      exit 0 = pass, 1 = fail
 // self-check: node tools/ui-check.mjs --self-test
 

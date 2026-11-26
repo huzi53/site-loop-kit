@@ -1,1 +1,1 @@
-{ "author": { "name": "Huzi", "url": "https://github.com/huzi53" }, "name": "huzi-tips", "version": "0.1.0", "description": "Shows the toolkit shortcut commands in the band above the message box, every session", "types": "./types/index.d.ts" }
+{ "author": { "name": "Huzi", "url": "https://github.com/huzi53" }, "name": "huzi-tips", "version": "0.1.0", "description": "Shows the toolkit plugin's shortcut commands in the band above the message box, every session", "types": "./types/index.d.ts" }
