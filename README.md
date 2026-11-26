@@ -1,0 +1,99 @@
+# Claude Code Toolkit
+
+**The skills, tools and mods I use every day with Claude Code**: a score-and-fix loop that polishes a website before you share it, a safe deploy, a memory workflow built on an Obsidian vault, and small tools that check the work.
+
+Made by **Huzi**. I have ADHD, so everything here is built to do the remembering and checking for me, and to answer first with one small next step.
+
+> Companion repo: [obsidian-ai-workflow](https://github.com/huzi53/obsidian-ai-workflow) has the rules file (`AGENTS.md`) and the vault template that the vault skills below expect.
+
+---
+
+## What's inside
+
+### Skills (`skills/`)
+
+| Skill | What it does |
+|---|---|
+| [`site-loop`](skills/site-loop/SKILL.md) | **The main one.** Five independent critics (visual, mobile, legal, copy, AI slop) score a site, `ui-check` and screenshots test phone + desktop, fixes go in small batches, repeat until every score is 8.0+ or 6 rounds. Add `ship` to deploy when it passes. |
+| [`deploy`](skills/deploy/SKILL.md) | Tests, secret-scans, deploys only the build/public folder, checks it live at phone width, commits locally. |
+| [`prove-test`](skills/prove-test/SKILL.md) | Tests a tool or idea from a social post against your own pass/fail checks before you spend time on it. |
+| [`research-pipeline`](skills/research-pipeline/SKILL.md) | Parallel research agents, a verifier and a save into the vault. |
+| [`brief`](skills/brief/SKILL.md) | Says back what it will make (goal, who for, format) and waits for your OK. |
+| [`whiteboard`](skills/whiteboard/SKILL.md) | Plans a big project in phases, each marked solo or team. |
+| [`where`](skills/where/SKILL.md) | After a break: where we are, what's done, the next 2-minute step. |
+| [`save-note`](skills/save-note/SKILL.md) | Files a note or decision into the right page of the vault. |
+| [`missed-links`](skills/missed-links/SKILL.md) | Lists vault notes that name another note without linking it. Read-only. |
+| [`vault-check`](skills/vault-check/SKILL.md) | Health check of the vault: broken links, missing frontmatter, stale notes. Read-only. |
+
+### Tools (`tools/`)
+
+| Tool | What it does | Self-test |
+|---|---|---|
+| [`ui-check.mjs`](tools/ui-check.mjs) | 20-second pass/fail check at 375px and 1440px in headless Chrome: script errors, sideways scroll, tap targets under 44px, buttons hidden under something, blank page, and a big drop against the saved baseline. | `node ui-check.mjs --self-test` |
+| [`vault-check.py`](tools/vault-check.py) | Vault lint behind the `vault-check` skill. | `python -I vault-check.py --self-test` |
+| [`unlinked-mentions.py`](tools/unlinked-mentions.py) | Unlinked-mention scan behind `missed-links`. | `python -I unlinked-mentions.py --self-test` |
+
+### Mods (`mods/`)
+
+Small Claude Code mods (hook modules), each with tests.
+
+| Mod | What it does |
+|---|---|
+| [`huzi-safety`](mods/huzi-safety) | Asks before `rm -rf`, force-pushes, hard resets, committing `.env`, deploying the project root, or overwriting a config file whole. |
+| [`huzi-status`](mods/huzi-status) | Shows context used and plan usage (5-hour and weekly) under the message box. |
+| [`huzi-tips`](mods/huzi-tips) | Reminds you of the shortcut commands each session, with a Hide button. |
+
+---
+
+## Install
+
+**1. Skills and mods** (inside Claude Code):
+
+```
+/plugin marketplace add huzi53/claude-code-toolkit
+/plugin install toolkit@claude-code-toolkit
+/plugin install huzi-safety@claude-code-toolkit
+```
+
+Install `huzi-status` and `huzi-tips` the same way if you want them. Or copy any `skills/<name>/` folder into `~/.claude/skills/` by hand.
+
+**2. Tools** (needs [Node.js](https://nodejs.org) 18+, Python 3 and Google Chrome):
+
+```
+git clone https://github.com/huzi53/claude-code-toolkit
+cd claude-code-toolkit/tools
+npm install
+node ui-check.mjs --self-test
+```
+
+It should print `SELF-TEST PASS`. Using a different Chromium browser? Set `CHROME_PATH` to its .exe/app path.
+
+**3. Recommended: unslop.** `site-loop`'s AI-slop critic works best with [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky. Install it from his repo (see its README). It isn't copied here.
+
+---
+
+## How site-loop works
+
+```mermaid
+flowchart LR
+    A[Site folder + local URL] --> B[ui-check baseline]
+    B --> C[5 critics score it<br/>each sees only the site]
+    C --> D[ui-check + screenshots<br/>375px and 1440px]
+    D --> E[Fix in small batches<br/>re-test, revert if it breaks]
+    E --> F{All 8.0+?}
+    F -- no, under 6 rounds --> C
+    F -- yes --> G[Report]
+    G -- with ship --> H[deploy skill]
+```
+
+Usage: `/site-loop my-site` or `/site-loop my-site ship`.
+
+---
+
+## Credits
+
+The skills and plugins by other people that I use alongside this are listed, with links and licences, in [CREDITS.md](CREDITS.md).
+
+## Licence
+
+My own work here is [MIT](LICENSE). Third-party projects keep their own licences.

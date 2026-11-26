@@ -1,0 +1,1 @@
+{ "author": { "name": "Huzi", "url": "https://github.com/huzi53" }, "name": "huzi-status", "version": "0.3.2", "description": "Footer chip beside the model name: how full the context is and how much of the plan's 5-hour and weekly limits is used", "types": "./types/index.d.ts" }

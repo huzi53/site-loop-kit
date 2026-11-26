@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Deliberately broken page for `node tools/ui-check.mjs --self-test`. Every problem below must be caught. -->
+<html style="scroll-behavior:smooth"><head><meta name="viewport" content="width=device-width"><title>ui-check fixture</title></head>
+<body style="margin:0;font:16px sans-serif">
+  <p>Agree to the terms to continue. This page is broken on purpose.</p>
+  <label style="display:inline-block;padding:16px"><input type="checkbox" id="agree"> I agree</label>
+  <div style="position:fixed;left:0;right:0;top:0;bottom:0;background:#fff8;pointer-events:auto">overlay covering the checkbox</div>
+  <button style="width:20px;height:20px">x</button>
+  <div style="width:2000px">too wide</div>
+  <div style="height:2000px">spacer, so the next checkbox sits below the fold</div>
+  <label style="display:inline-block;padding:16px"><input type="checkbox" id="deep"> Below the fold</label>
+  <div style="position:absolute;left:0;width:100%;height:100px;margin-top:-80px;background:#fff">banner covering the low checkbox</div>
+  <script>undefinedFunction()</script>
+</body></html>

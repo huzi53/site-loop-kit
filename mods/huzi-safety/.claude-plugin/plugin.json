@@ -1,0 +1,1 @@
+{ "author": { "name": "Huzi", "url": "https://github.com/huzi53" }, "name": "huzi-safety", "version": "0.1.0", "description": "Asks before risky deletes, force-pushes, .env commits, root deploys and config overwrites" }

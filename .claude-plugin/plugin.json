@@ -1,0 +1,8 @@
+{
+  "name": "toolkit",
+  "version": "1.0.0",
+  "description": "Site quality loop, safe deploys, an Obsidian-vault memory workflow and small checking tools for Claude Code",
+  "author": { "name": "Huzi", "url": "https://github.com/huzi53" },
+  "homepage": "https://github.com/huzi53/claude-code-toolkit",
+  "license": "MIT"
+}

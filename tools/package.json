@@ -1,0 +1,12 @@
+{
+  "name": "claude-code-toolkit-tools",
+  "private": true,
+  "type": "module",
+  "description": "ui-check: fast pass/fail phone + desktop UI check used by the site-loop skill",
+  "scripts": {
+    "self-test": "node ui-check.mjs --self-test"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.1"
+  }
+}
