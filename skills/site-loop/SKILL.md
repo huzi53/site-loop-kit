@@ -29,7 +29,7 @@ Stop when **every critic scores 8.0+, tests pass, `ui-check` passes and the brow
    - AI slop (see "AI slop critic" below)
    The design and mobile critics also get the **design rules** below.
 3. **Browser check.** Run `ui-check` on every page. Screenshot every page at 390px and 1440px. Look for layout breaks, sideways scroll, tap targets under 44px, things covering buttons, and console errors. No browser tool? Ask the user before installing a local headless browser (for example Playwright in the project folder). If they say no, mark it **⚠️ browser not checked**: the loop can still finish, but `ship` won't deploy.
-4. **Fix in small batches.** Targeted edits, never bulk find-and-replace. Search for a class name before adding it, to avoid clashes. After each batch, re-test the exact area, then rerun the tests, `ui-check` and `CHECKS.md`. A batch that breaks something that passed before gets reverted and tried another way.
+4. **Fix in small batches.** Targeted edits, never bulk find-and-replace. Search for a class name before adding it, to avoid clashes. After each batch, re-test the exact area, then rerun the tests, `ui-check` and `CHECKS.md`. A batch that breaks something that passed before gets reverted and tried another way. A fix never loosens, deletes or rewords an existing check in `CHECKS.md` to make it pass (agents that edit code and tests together tend to weaken the tests); a check that seems wrong goes to the user.
 5. **Log.** Append the round to `ITERATIONS.md` in the site folder: scores before and after, what changed. Commit locally.
 
 ## Design rules
