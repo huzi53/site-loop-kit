@@ -1,6 +1,6 @@
 ---
 name: research-pipeline
-description: Deep research with the tools the user names (never silent built-in web search), parallel angles, a verifier, a vault save and an optional share page. Use for /research-pipeline, deep research, or researching a market, problem or idea.
+description: Deep research with the tools the user names (built-in web search included, if named), parallel angles, an optional NotebookLM source base, a verifier, a vault save and an optional share page. Use for /research-pipeline, deep research, or researching a market, problem or idea.
 ---
 
 # Research pipeline
@@ -18,14 +18,15 @@ Then say back in one line what you'll make, for whom, in what format. Wait for O
 Search the vault for the topic. Read the hub and its `Research` note. Tell every agent what is already known so they don't redo it.
 
 ## 3. Tool check before launching
-- Test each tool the user named with one tiny request (open the browser, run one search, call the Reddit tool once).
+- Test each tool the user named with one tiny request (run one web search, open the browser, open NotebookLM). A tool that keeps failing gets dropped, not retried mid-run.
 - If a site needs sign-in to work properly, tell the user; they sign in themselves.
+- If a search site shows a bot check or CAPTCHA, never bypass it: drop that lane and tell the user. DuckDuckGo works in a real browser but blocks plain web-fetch requests.
 - Show a short table: which tools work, which lanes are dropped. Then launch.
 
 ## 4. Research agents (parallel if your tool supports it, otherwise one after another)
 Angles (light run = first three):
 1. Competitors and existing solutions
-2. User pain points, in users' own words (forums, Reddit, social posts)
+2. User pain points, in users' own words (forums, Threads and other social posts)
 3. Laws and rules in the user's country (from your rules file: `AGENTS.md` or `CLAUDE.md`)
 4. Market size and pricing
 5. Technical feasibility on the user's limits
@@ -35,17 +36,19 @@ Also add, every deep run:
 - **Reviews and footprints:** app store pages, business directory entries, first Wayback Machine capture.
 - After each round, a critic lists what is still missing; the next round chases it.
 
+**NotebookLM as the source base (optional).** NotebookLM doesn't search the web; it answers from sources you load. One owner (you or one agent, never every agent) adds the best source URLs from each round to one notebook for the run (50-source cap: primary sources first), then asks it grounded questions to cross-check key claims. It can't read image-only PDFs, and its own AI-written report is not a primary source. Where it disagrees with an eye-read of the page, the eye-read wins.
+
 Paste this block into **every** agent prompt:
 
-> Tools: use only `<the tools the user named>`. Do NOT use built-in web search or web fetch. If a tool fails, stop and report the exact error. Do not switch tools yourself.
-> A search engine or AI answer only finds sources; it is not proof. Open the page it cites and read the claim there.
+> Tools: use only `<the tools the user named>` (built-in web search and web fetch only if they are on that list). If a tool fails, stop and report the exact error. Do not switch tools yourself. If parallel agents share one browser, never close another agent's tab.
+> A search snippet, AI answer or NotebookLM answer only finds sources; it is not proof. Open the page it cites and read the claim there.
 > Every claim needs the URL of the page you actually opened. Mark anything you couldn't open as "not checked".
-> Return: findings as bullets with URLs, then "what I could not find".
+> Return: findings as bullets with URLs, then "what I could not find", then your 5-10 best source URLs (for the NotebookLM notebook, if used).
 
 If an agent reports a tool failure: stop, tell the user which tool failed and why, and ask before switching.
 
 ## 5. Verifier
-One agent gets all findings and cross-checks the key claims (numbers, laws, prices, competitor facts). A claim with only one source is marked **unverified**.
+One agent gets all findings and cross-checks the key claims (numbers, laws, prices, competitor facts), against the NotebookLM notebook too if there is one. A claim with only one source is marked **unverified**.
 
 ## 6. Verdict
 - A **go / no-go / needs-more** verdict per idea, in bold.
