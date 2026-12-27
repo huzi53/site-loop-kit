@@ -1,7 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
 
-export const TIP = 'Shortcuts: /brief · /where · /save-note · /whiteboard · /site-loop · /deploy · /prove-test'
+export const TIP = 'Shortcuts: /where · /save-note · /whiteboard · /site-loop · /deploy · /prove-test'
 
 // Per session: Hide lasts until the next session, so the reminder comes back every time.
 const isHidden = atom({ plugin: 'huzi-tips', key: 'isHidden' } as const, false)

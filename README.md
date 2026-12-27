@@ -4,7 +4,7 @@
 
 Made by **Huzi**. I have ADHD, so everything here is built to do the remembering and checking for me, and to answer first with one small next step.
 
-> Companion repo: [obsidian-ai-workflow](https://github.com/huzi53/obsidian-ai-workflow) has the rules file (`AGENTS.md`) and the vault template that the vault skills below expect. It also has older copies of 7 of these skills (brief, where, save-note, whiteboard, research-pipeline, site-loop, prove-test; its `ship` is `deploy` here). **The versions here replace those, so install only one copy of each.**
+> Companion repo: [obsidian-ai-workflow](https://github.com/huzi53/obsidian-ai-workflow) has the rules file (`AGENTS.md`) and the vault template that the vault skills below expect. The skills themselves live only here.
 
 ---
 
@@ -18,7 +18,6 @@ Made by **Huzi**. I have ADHD, so everything here is built to do the remembering
 | [`deploy`](skills/deploy/SKILL.md) | Tests, secret-scans, deploys only the build/public folder, checks it live at phone width, commits locally. |
 | [`prove-test`](skills/prove-test/SKILL.md) | Tests a tool or idea from a social post against your own pass/fail checks before you spend time on it. |
 | [`research-pipeline`](skills/research-pipeline/SKILL.md) | Parallel research agents, a verifier and a save into the vault. |
-| [`brief`](skills/brief/SKILL.md) | Says back what it will make (goal, who for, format) and waits for your OK. |
 | [`whiteboard`](skills/whiteboard/SKILL.md) | Plans a big project in phases, each marked solo or team. |
 | [`where`](skills/where/SKILL.md) | After a break: where we are, what's done, the next 2-minute step. |
 | [`save-note`](skills/save-note/SKILL.md) | Files a note or decision into the right page of the vault. |
@@ -41,6 +40,7 @@ Small Claude Code mods (hook modules). They need a Claude Code version with mod 
 |---|---|
 | [`huzi-safety`](mods/huzi-safety) | Asks before `rm -rf`, force-pushes, hard resets, committing `.env`, deploying the project root, or overwriting a config file whole. |
 | [`huzi-status`](mods/huzi-status) | Shows context used and plan usage (5-hour and weekly) under the message box. |
+| [`huzi-boost`](mods/huzi-boost) | Adds a **Boost prompt** button above the message box. It rewrites your rough idea into a clear prompt (goal, who for, format, done when, a bigger version if it fits), and never sends it for you. Undo brings your words back. Each press makes one Opus call on your plan. Replaces the old `brief` skill. |
 | [`huzi-tips`](mods/huzi-tips) | Reminds you of the shortcut commands each session, with a Hide button. |
 
 ---
@@ -55,7 +55,7 @@ Small Claude Code mods (hook modules). They need a Claude Code version with mod 
 /plugin install huzi-safety@site-loop-kit
 ```
 
-Install `huzi-status` and `huzi-tips` the same way if you want them. Or copy any `skills/<name>/` folder into `~/.claude/skills/` by hand.
+Install `huzi-boost`, `huzi-status` and `huzi-tips` the same way if you want them. Or copy any `skills/<name>/` folder into `~/.claude/skills/` by hand.
 
 **2. Tools** (needs [Node.js](https://nodejs.org) 20+, Python 3 and Google Chrome). The skills look for the tools in `~/site-loop-kit`, so clone it there from your home folder:
 
