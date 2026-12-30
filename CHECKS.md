@@ -8,3 +8,4 @@
 6. Every file linked from README.md exists.
 7. Plugin manifests are valid JSON and each marketplace `source` folder exists.
 8. Git identity is the noreply address.
+9. `claude plugin test mods/<name>` passes for all 4 mods, and `node mods/huzi-tips/hooks/work-log.test.cjs` prints `work-log: all pass`.

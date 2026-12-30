@@ -4,9 +4,9 @@
   "description": "Site Loop Kit: site-loop, deploy, vault workflow skills and safety/status/boost mods",
   "plugins": [
     { "name": "toolkit", "source": "./", "description": "9 skills: site-loop, deploy, where, save-note, whiteboard, research-pipeline, prove-test, missed-links, vault-check" },
-    { "name": "huzi-safety", "source": "./mods/huzi-safety", "description": "Asks before risky deletes, force-pushes, .env commits, root deploys and config overwrites" },
+    { "name": "huzi-safety", "source": "./mods/huzi-safety", "description": "Asks before risky deletes, every git push, .env commits, root deploys and config overwrites" },
     { "name": "huzi-status", "source": "./mods/huzi-status", "description": "Footer chip: how full the context is and how much of the plan's 5-hour and weekly limits is used" },
-    { "name": "huzi-tips", "source": "./mods/huzi-tips", "description": "Shows the toolkit shortcut commands above the message box (pairs with the toolkit plugin)" },
+    { "name": "huzi-tips", "source": "./mods/huzi-tips", "description": "Shows the toolkit shortcut commands above the message box and can log finished tasks to your vault (pairs with the toolkit plugin)" },
     { "name": "huzi-boost", "source": "./mods/huzi-boost", "description": "Boost prompt button: turns a rough idea into a clear, fuller prompt before you send it" }
   ]
 }

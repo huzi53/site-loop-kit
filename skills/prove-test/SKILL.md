@@ -27,16 +27,19 @@ Learned the hard way on a ~100-video run (a crashed session, a missed link, miss
 7. **Plain wording + early review.** Say "exists" (found in docs or the program), "tested" (ran once) or "works" (ran and met the bar); never "confirmed" for something not run. Call a reviewer once **before** fanning out, with the inventory and plan, not only at the end.
 
 ## Steps
-1. **Read the post.** Check the media, not just the caption: every carousel slide and several video frames. Write in one line what the post **claims**, and find the actual repo or tool name.
+1. **Read the post.** Check the media, not just the caption: every carousel slide and several video frames (say how far apart they were). Write in one line what the post **claims**, and find the actual repo or tool name.
 2. **Write the checks, ask the user.** For each idea, 3-5 pass/fail checks from the user's side: does it run on their computer with their tools, is it better than what they use now (name that tool), what does it cost, does it work on their phone if that matters. Ask "Is this your bar?" and don't start until they say yes.
 3. **Claim check (read-only).** README, stars, last update, open issues (search "windows", "broken", "doesn't work"), and what it can touch (files, browser, logins, network, background jobs). Table: idea | claim true? | met bar so far? | red flags | what it can touch. If it fails a must-have here, recommend dropping it and say "per its issues, not reproduced".
 4. **Show access, get OK.** What gets installed where, its size, what it can reach, how to uninstall. Wait.
-5. **Hands-on test.** Run the same tasks on the idea and on the current tool. Time them. Build a small local test page when a check needs one.
-6. **Verdict.** Each check is ✅ pass, ❌ miss or ⚠️ not measured. Never round "not measured" up to pass. State the sample size ("1 run each").
-7. **Review before reporting.** A fresh reviewer sees only the verdict table and the evidence, and flags overclaims.
+5. **Hands-on test.** Run the same tasks on the idea and on the current tool. Time them. Build a small local test page when a check needs one. For "learn from your history" ideas, try a one-off local script first, before installing anything.
+6. **Verdict.** Two answers per idea: is the claim true, and did it meet the user's bar? Each check is ✅ pass, ❌ miss or ⚠️ not measured. Never round "not measured" up to pass. State the sample size ("1 run each").
+7. **Review before reporting.** A fresh reviewer sees only the verdict table and the evidence, and flags overclaims (a "faster" that was never timed, a "broken" that came only from issue titles).
 8. **Clean up and save.** Delete downloads and test files, close test servers. Hub note: a verdict row plus a "keep it installed?" line. Raw tables go in the `Research` note.
 9. **Report.** Bold verdict first. Then **every link gets 3 answers**:
    1. **Legit?** The claim is true / partly / not, with the proof in one line.
    2. **What we can take:** something usable now.
    3. **Idea to take:** a new idea it sparks, even when the tool itself fails.
-   End with a keep/uninstall choice as the 2-minute next action.
+   Links you dropped early get the 3 answers too. Then say what wasn't checked and the disk space used, and end with a keep/uninstall choice as the 2-minute next action.
+
+## Team or solo
+Solo by default. Use a team only for 3+ ideas whose claim checks don't depend on each other: run `whiteboard` first and follow "Big runs" above.

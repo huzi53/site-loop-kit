@@ -63,7 +63,7 @@ Several of these use a **vault**: a folder of Obsidian notes the AI keeps as its
 | [`prove-test`](skills/prove-test/SKILL.md) | Tests a tool or idea from a social post against your own pass/fail checks before you spend time on it. |
 | [`research-pipeline`](skills/research-pipeline/SKILL.md) | Parallel research agents, a verifier and a save into the vault. |
 | [`whiteboard`](skills/whiteboard/SKILL.md) | Plans a big project in phases, each marked solo or team. |
-| [`where`](skills/where/SKILL.md) | After a break: where we are, what's done, the next 2-minute step. |
+| [`where`](skills/where/SKILL.md) | After a break: where we are, what's done, the next 2-minute step. In a new chat it reads the project's `NEXT.md`. |
 | [`save-note`](skills/save-note/SKILL.md) | Files a note or decision into the right page of the vault. |
 | [`missed-links`](skills/missed-links/SKILL.md) | Lists vault notes that name another note without linking it. Read-only. |
 | [`vault-check`](skills/vault-check/SKILL.md) | Health check of the vault: broken links, missing frontmatter, stale notes. Read-only. |
@@ -82,10 +82,10 @@ Small Claude Code mods (hook modules). They need a Claude Code version with mod 
 
 | Mod | What it does |
 |---|---|
-| [`huzi-safety`](mods/huzi-safety) | Asks before `rm -rf`, force-pushes, hard resets, committing `.env`, deploying the project root, or overwriting a config file whole. |
+| [`huzi-safety`](mods/huzi-safety) | Asks before `rm -rf`, every `git push`, hard resets, committing `.env`, deploying the project root, or overwriting a config file whole. A reminder, not a lock: aliases and scripts get past it. |
 | [`huzi-status`](mods/huzi-status) | Shows context used and plan usage (5-hour and weekly) under the message box. |
 | [`huzi-boost`](mods/huzi-boost) | Adds a **Boost prompt** button above the message box. It rewrites your rough idea into a clear prompt (goal, who for, format, done when, a bigger version if it fits), and never sends it for you. Undo brings your words back. Each press makes one Opus call on your plan. |
-| [`huzi-tips`](mods/huzi-tips) | Reminds you of the shortcut commands each session, with a Hide button. |
+| [`huzi-tips`](mods/huzi-tips) | Reminds you of the shortcut commands each session, with a Hide button. In the Claude desktop app it can also log every finished task to your vault: under `env` in `~/.claude/settings.json`, set `WORK_LOG_ROOT` to the full path of your vault's `Reference` folder. |
 
 Made by **Huzi**. I have ADHD, so everything here is built to do the remembering and checking for me, and to answer first with one small next step.
 

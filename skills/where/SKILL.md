@@ -5,7 +5,7 @@ description: Show where we are, what's done, and the next 2-minute step. Use for
 
 # Where are we
 
-Do no new work. Using only this conversation (and the project's hub note if the conversation is new), reply in this shape. If this is a new conversation and no project is named yet, list the projects in `00 Index.md` and ask which one we're on.
+Do no new work. Use this conversation. If it has no work in it yet, read `NEXT.md` in the current project folder (and its subfolders), or the project's hub note, and name the file you used. No project named yet? List the projects in `00 Index.md` and ask which one we're on. Reply in this shape:
 
 - **Goal:** one line
 - **Done ✅:** up to 5 short items

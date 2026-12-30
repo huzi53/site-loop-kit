@@ -28,13 +28,15 @@ The project is whatever the user typed after `whiteboard`. Follow the steps in o
 - **TEAM phases, gate first.** Show this card and wait:
   1. **Goal:** what this team finds or makes.
   2. **For + format:** who sees it, the exact output.
-  3. **Tools:** named per agent. Never built-in web search without asking.
+  3. **Tools:** named per agent. Never swap in another without asking.
   4. **Team:** the agents and what each one does.
   One OK covers one team only.
 - **Running a team:** use your tool's way to run parallel agents (sub-agents, background tasks, or several chats). No sub-agent support? Run the pieces one after another yourself.
   - The main session merges and checks the workers' output.
+  - Run at most 2 at a time on an 8 GB computer (start the next only with 1.2 GB of memory free). A team can have more agents in total, across rounds.
+  - One job per agent. Reading and searching can use a cheaper model; the merging and checking stays with the main one.
   - Every agent prompt names its tools. Only one agent at a time drives a shared browser.
-  - First team ever: start small, 2-3 agents.
+  - **Research teams:** no cap on findings or searches. After each round a critic lists what is still missing and the next round chases it; stop when two rounds come back empty.
 
 ## 5. Save
 - Hub note: change only the lines that changed. Add the phase plan (one line per phase with its tag) and a `Decisions` or `Open Questions` entry.

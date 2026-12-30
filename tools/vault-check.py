@@ -2,10 +2,15 @@
 import os, re, sys, json, datetime
 from collections import defaultdict, Counter
 
-LINK = re.compile(r'(!?)\[\[([^\]\|#^]*)(#\^?[^\]\|]*)?(\|[^\]]*)?\]\]')
+LINK = re.compile(r'(!?)\[\[([^\]\|#^\\]*)(#\^?[^\]\|\\]*)?(\\?\|[^\]]*)?\]\]')  # \| = a link inside a table
 FENCE = re.compile(r'```.*?```', re.S)
 INLINE = re.compile(r'`[^`\n]*`')
-REQ = ['type', 'project', 'status', 'updated']
+REQ = ['type', 'project', 'status', 'updated', 'summary']
+# same lists as the vault's AGENTS.md: change both together
+TYPES = {'index', 'hub', 'decisions', 'open-questions', 'research', 'plan', 'pitch', 'topic', 'reference', 'meeting', 'log'}
+STATUSES = {'current', 'draft', 'prototype', 'paused', 'stopped', 'done', 'raw', 'superseded', 'archived'}
+SKIP = ('Reference/Templates/', 'CLAUDE.md')  # placeholders, and the one-line pointer to AGENTS.md
+MAX_SUMMARY, MAX_INDEX, MAX_HUB = 220, 1800 * 4, 6500 * 4  # characters; about 4 per token
 TODAY = datetime.date.today()
 
 
@@ -35,15 +40,18 @@ def run(vault, memdir):
     out = defaultdict(list)
     notes, files = {}, {}
     for root, dirs, fs in os.walk(vault):
-        dirs[:] = [d for d in dirs if d not in ('.obsidian', 'Archive', '.trash')]
+        dirs[:] = [d for d in dirs if d not in ('.obsidian', '.trash') and (d != 'Archive' or root == vault)]
         for f in fs:
             p = os.path.join(root, f)
             rel = os.path.relpath(p, vault).replace('\\', '/')
             files.setdefault(f.lower(), []).append(rel)
             if f.endswith('.md'):
-                notes[rel] = open(p, encoding='utf-8', errors='replace').read()
+                if not rel.startswith(SKIP):
+                    notes[rel] = open(p, encoding='utf-8-sig', errors='replace').read()
     by_name = defaultdict(list)
     for rel in notes:
+        if rel.startswith('Archive/'):  # a raw original never stands in for the live note of the same name
+            continue
         by_name[os.path.basename(rel)[:-3].lower()].append(rel)
     for n, rels in by_name.items():
         if len(rels) > 1:
@@ -63,11 +71,14 @@ def run(vault, memdir):
             base = base[:-3]
         if base in by_name:
             return by_name[base][0]
-        if os.path.basename(tl) in files:
-            return files[os.path.basename(tl)][0]
+        for f in (os.path.basename(tl), base + '.md'):  # attachments, and notes on the SKIP list
+            if f in files:
+                return files[f][0]
         return None
 
     for rel, s in notes.items():
+        if rel.startswith('Archive/'):  # raw originals: can be linked to, but not checked
+            continue
         body = strip_code(s)
         fm = frontmatter(s)
         if fm is None:
@@ -84,13 +95,19 @@ def run(vault, memdir):
                     d = datetime.date.fromisoformat(u[:10])
                     if d > TODAY:
                         out['updated_in_future'].append(f'{rel}: {u}')
-                    if (TODAY - d).days > 14 and fm.get('status', '').lower() in ('active', 'current', 'in-progress', 'in progress'):
-                        out['active_but_old'].append(f'{rel}: status={fm.get("status")} updated={u}')
+                    if (TODAY - d).days > 30 and fm.get('type') == 'hub' and fm.get('status') == 'current':
+                        out['current_hub_but_old'].append(f'{rel}: status={fm.get("status")} updated={u}')
                 except ValueError:
                     out['updated_bad_date'].append(f'{rel}: {u}')
-            for k in ('type', 'status'):
+            for k, ok in (('type', TYPES), ('status', STATUSES)):
                 if k in fm:
                     out[f'values_{k}'].append(fm[k])
+                    if fm[k] not in ok:
+                        out[f'{k}_not_on_list'].append(f'{rel}: {fm[k]}')
+            if fm.get('project') and not re.fullmatch(r'[a-z0-9-]+', fm['project']):
+                out['project_not_a_slug'].append(f'{rel}: {fm["project"]}')
+            if len(fm.get('summary', '')) > MAX_SUMMARY:
+                out['summary_too_long'].append(f'{rel}: {len(fm["summary"])} characters')
         if s.count('```') % 2:
             out['unbalanced_code_fence'].append(rel)
         for m in re.finditer(r'\]\((?!https?:|mailto:|#)([^)]+\.md)\)', body):
@@ -98,6 +115,7 @@ def run(vault, memdir):
         if len(s.strip()) < 200:
             out['near_empty'].append(f'{rel}: {len(s.strip())} chars')
         for m in LINK.finditer(body):
+            out['count_links'].append(rel)
             emb, tgt, sub = m.group(1), m.group(2), m.group(3)
             r = resolve(tgt)
             if r is None:
@@ -107,7 +125,7 @@ def run(vault, memdir):
                 r = rel
             if r != rel:
                 incoming[r].add(rel)
-            if sub and sub.startswith('#') and not sub.startswith('#^') and r.endswith('.md'):
+            if sub and sub.startswith('#') and not sub.startswith('#^') and r in notes:
                 h = re.sub(r'\s+', ' ', sub[1:].strip().lower())
                 if h and h not in headings(notes[r]):
                     out['broken_heading_link'].append(f'{rel}: [[{tgt}{sub}]]')
@@ -154,16 +172,25 @@ def run(vault, memdir):
             for h in sorted(hubs - on_board) if r == 'Projects Board.canvas' else []:  # only the main board lists every project
                 out['project_hub_not_on_board'].append(f'{r}: {h}')
 
+    if len(notes.get(index, '')) > MAX_INDEX:
+        out['index_too_long'].append(f'{len(notes[index]) // 4} tokens')
+    for h in sorted(hubs):
+        if len(notes[h]) > MAX_HUB:
+            out['hub_too_long'].append(f'{h}: {len(notes[h]) // 4} tokens')
+        m = re.search(r'\[\[' + re.escape(os.path.basename(h)[:-3]) + r'\]\]: ([a-z]+)', notes.get(index, ''))
+        fm = frontmatter(notes[h])
+        if m and m[1] in STATUSES and isinstance(fm, dict) and m[1] != fm.get('status'):
+            out['index_status_differs_from_hub'].append(f'{h}: Index says {m[1]}, hub says {fm.get("status")}')
     all_text = '\n'.join(notes.values())
     for rel in notes:
         d = os.path.dirname(rel)
-        if rel != index and not incoming[rel]:
+        if rel != index and not incoming[rel] and not rel.startswith(('Archive/', 'Reference/Work Log/')):  # the log hook adds months unlinked
             out['orphan_no_incoming'].append(rel)
         if rel in hubs and rel not in idx_links:
             out['hub_not_in_index'].append(rel)
         if d == 'Reference' and rel not in idx_links:
             out['reference_not_in_index'].append(rel)
-        if '/' not in rel and rel != index:
+        if '/' not in rel and rel not in (index, 'AGENTS.md'):
             out['loose_root_note'].append(rel)
     for fl, rels in files.items():
         for r in rels:
@@ -193,7 +220,7 @@ def run(vault, memdir):
             if f not in ptrs:
                 out['memory_file_not_in_index'].append(f)
             t = open(os.path.join(memdir, f), encoding='utf-8', errors='replace').read()
-            for m in LINK.finditer(t):
+            for m in LINK.finditer(strip_code(t)):
                 tgt = m.group(2).strip()
                 if tgt not in names and tgt.lower() not in by_name:
                     out['memory_link_unresolved'].append(f'{f}: [[{tgt}]]')
@@ -206,24 +233,36 @@ def self_test():
     import tempfile
     d = tempfile.mkdtemp()
     os.makedirs(os.path.join(d, 'Projects', 'A'))
-    open(os.path.join(d, '00 Index.md'), 'w').write('---\ntype: index\nproject: x\nstatus: current\nupdated: 2026-11-01\n---\n[[A]] [[Nope]]' + 'x' * 200)
-    open(os.path.join(d, 'Projects', 'A', 'A.md'), 'w').write('---\ntype: hub\n---\n[[00 Index#Missing]] `[[InCode]]`' + 'x' * 200)
+    open(os.path.join(d, '00 Index.md'), 'w').write('---\ntype: index\nproject: x\nstatus: current\nupdated: 2026-11-01\n---\n[[A]]: paused [[Nope]] [[Template Hub#Notes]]' + 'x' * 200)
+    open(os.path.join(d, 'Projects', 'A', 'A.md'), 'w').write('---\ntype: hub\nstatus: live\n---\n[[00 Index#Missing]] `[[InCode]]`' + 'x' * 200)
+    for p in ('Archive/raw.md', 'Archive/A.md', 'Projects/A/Archive/raw.md', 'Reference/Templates/Template Hub.md'):
+        os.makedirs(os.path.dirname(os.path.join(d, p)), exist_ok=True)
+        open(os.path.join(d, p), 'w').write('# raw')
     o = run(d, None)
+    assert not o['duplicate_names'] and not o['orphan_no_incoming'], dict(o)
+    assert not any('raw.md' in x or 'Template' in x for v in o.values() for x in v), dict(o)
     assert any('Nope' in x for x in o['broken_link']), o['broken_link']
     assert not any('InCode' in x for x in o['broken_link'])
     assert any('Missing' in x for x in o['broken_heading_link'])
     assert any('A.md' in x for x in o['frontmatter_missing'])
+    assert o['status_not_on_list'] and o['index_status_differs_from_hub'], dict(o)
+    assert LINK.search(r'| [[A\|x]] |').group(2) == 'A'
     print('self-test ok')
 
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')  # piped output on Windows can't print every character
     if '--self-test' in sys.argv:
         self_test()
         sys.exit()
+    if not os.path.isdir(sys.argv[1]):
+        sys.exit(f'No such folder: {sys.argv[1]}')
     o = run(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
     for k in sorted(o):
         v = o[k]
-        if k.startswith('values_'):
+        if k == 'count_links':
+            print(f'## links checked: {len(v)}')
+        elif k.startswith('values_'):
             print(f'## {k}: {dict(Counter(v).most_common())}')
         else:
             print(f'## {k} ({len(v)})')
